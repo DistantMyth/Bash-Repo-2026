@@ -4,12 +4,12 @@
 # Usage: disk-alert
 
 THRESHOLD=90
-
 # TODO: Use `df -h /` and pipe (`|`) it to `awk` to extract the `Use%` value (which is usually the 5th column on the 2nd line).
 # Example starting point: 
 # USAGE=$(df -h / | awk 'NR==2 {print $5}')
 # Next, remove the '%' sign using `tr -d '%'` so you have a plain integer.
-USAGE=""
+USAGE=$(df -h / | awk 'NR==2 {print $5}' | tr -d '%')
+
 
 if [ -z "$USAGE" ]; then
     echo "Could not fetch disk usage, please implement the TODO!"
